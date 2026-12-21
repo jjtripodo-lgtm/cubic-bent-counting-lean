@@ -1,0 +1,25 @@
+name = "cubicScope"
+version = "0.1.0"
+defaultTargets = ["Verify"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true", "-j1", "-M4096"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "CubicScope"
+roots = ["CubicANFWitness", "CubicBentEuclideanDecode", "CubicBentSubspaceGradeCard", "CubicBinaryListRank", "CubicCanonicalAcceptance", "CubicFixedWitness", "CubicGraphDecodeJoin", "CubicGraphOneAnswer", "CubicPaddedRadixCore", "CubicPaddingGaussianSubmodule", "CubicPaddingGraphFiber", "CubicQuadraticActualCensus", "CubicQuadraticCensusJoin", "CubicQuadraticCompute", "CubicQuadraticCount", "CubicQuadraticEven", "CubicQuadraticFastCount", "CubicQuadraticFrame", "CubicQuadraticPolar", "CubicQuadraticRadicalSplit", "CubicQuerySerialization", "CubicReducedWitness", "CubicReducedWitnessExistence", "CubicSerialWire", "CubicVerifierSchedule", "CubicSerialDifference", "CubicShadowFiniteWeight", "CubicWireGraphAnswer", "CubicWireWitness", "GuardedCubicApexWeight", "GuardedCubicCompletionAmbient", "GuardedCubicCompletionCensus", "GuardedCubicCompletionHalfRank", "GuardedCubicCompletionSection", "GuardedCubicCompletionSectionCount", "GuardedCubicConeIsolate", "GuardedCubicConeProducer", "GuardedCubicConeShadow", "GuardedCubicCoordinateAdapter", "GuardedCubicDimension", "GuardedCubicDotCompletion", "GuardedCubicFalseTwins", "GuardedCubicLineEquiv", "GuardedCubicLiteralApexEnumeration", "GuardedCubicLiteralDimension", "GuardedCubicLiteralReadout", "GuardedCubicOrderedCone", "GuardedCubicOrdinaryVanish", "GuardedCubicPaddedCensus", "GuardedCubicPaddedDot", "GuardedCubicPaddedEndpoint", "GuardedCubicPaddedProjection", "GuardedCubicPaddedReadout", "GuardedCubicShadowIndependence", "GuardedCubicSymbol", "GuardedCubicTopProduct", "GuardedCubicTwinPacking", "GuardedCubicWeightedSupport", "QuadraticGaussianFast", "QuadraticRadicalGrade", "QuadraticRadicalLift"]
+[[lean_lib]]
+name = "Verify"
+
+# Only the two intended holes in Challenge are allowed to emit warnings.
+[[lean_lib]]
+name = "CubicChallenge"
+roots = ["Challenge"]
+moreLeanArgs = ["-DwarningAsError=false"]
+
+[[lean_lib]]
+name = "CubicSolution"
+roots = ["Solution"]

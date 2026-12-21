@@ -1,0 +1,49 @@
+version: "v0.4"
+project:
+  name: "Cubic Bent Counting: finite verification and graph-to-count identity"
+  authors: ["John Tripodo"]
+  responsible_maintainers: ["John Tripodo"]
+  license: "Apache-2.0"
+  description: >-
+    For explicit Boolean polynomials of degree at most three, this development
+    verifies that the accepted binary certificates are in bijection with
+    the subspaces of the chosen dimension on which all second differences vanish.
+    For a nonempty finite simple graph, it also proves that the independent-set
+    count is recovered from the accepted-certificate count for the explicit
+    half-dimensional query, together with the graph's order and number of isolates.
+    This repository contains the substantive Lean development.
+classification:
+  arxiv: ["cs.CC", "math.CO"]
+  msc2020: ["68Q17", "05C69"]
+sources:
+  - title: "Counting vanishing second-derivative subspaces of cubic bent functions"
+    authors: ["John Tripodo"]
+    type: paper
+    relationship: formalizes
+    note: "Hexagon submission 2612.05545. The correspondence covers two finite results, not the full written classification."
+status:
+  scope: "Finite certificate equivalence and graph-to-one-count identity."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: "AI-assisted mathematical development, Lean formalization, and independent checking"
+      tool_setup: "Lean 4.36.0 and pinned Mathlib."
+  notes: "Primarily AI-generated text. No human proof verification is claimed."
+review:
+  status: agent-reviewed
+  notes: "A separate agent reviewed both statements and ran protected Comparator on the preceding archived source. The moduleized export requires its own protected replay."
+fidelity:
+  divergences: "The FP/#P theorem, machine-level bit complexity, degree-three and Walsh bentness of the constructed instances, the empty-graph case, and the answer-only strengthening are written only. The graph identity uses graph order and isolate count. Challenge contains only the two deliberate placeholders, not Solution."
+alignment:
+  statements:
+    - source: "Accepted finite certificates are equivalent to the corresponding second-difference subspaces"
+      lean: CubicANFWitness.acceptedWiresEquiv
+      module: CubicANFWitness
+      status: proved
+    - source: "The one-answer graph identity at exactly half the query dimension for nonempty graphs"
+      lean: CubicQuerySerialization.graphAnswer_from_half_serialized_count
+      module: CubicQuerySerialization
+      status: proved

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CubicQuerySerialization.graphAnswer_from_half_serialized_count"
+  ],
+  "definition_names": [
+    "CubicANFWitness.acceptedWiresEquiv"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
